@@ -1,0 +1,14 @@
+@model LojaJogos.Domain.Entities.Jogo
+
+@{
+    ViewData["Title"] = "Excluir Jogo";
+}
+
+<h2>Excluir Jogo</h2>
+<p>Tem certeza que deseja excluir o jogo <strong>@Model.Nome</strong> (@Model.Categoria?.Nome)?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

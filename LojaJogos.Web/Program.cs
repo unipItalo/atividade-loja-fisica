@@ -1,4 +1,19 @@
+using LojaJogos.Domain.Interfaces;
+using LojaJogos.Infrastructure.Data;
+using LojaJogos.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+using LojaJogos.Application.Interfaces;
+using LojaJogos.Application.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<IJogoRepository, JogoRepository>();
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<IJogoService, JogoService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
