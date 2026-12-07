@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LojaJogos.Application/LojaJogos.Application.csproj" />
+  <Project Path="LojaJogos.Domain/LojaJogos.Domain.csproj" />
+  <Project Path="LojaJogos.Infrastructure/LojaJogos.Infrastructure.csproj" />
+  <Project Path="LojaJogos.Web/LojaJogos.Web.csproj" />
+</Solution>
